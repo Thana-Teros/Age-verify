@@ -43,11 +43,15 @@ BTN_NO_COLOR=#111111
 
 ## Déploiement
 
+L'image publiée est disponible sur GitHub Container Registry (GHCR) pour `linux/amd64` et `linux/arm64`. Le fichier `.env` choisit une version stable avec `AGE_VERIFY_VERSION` ; la valeur par défaut est `2.0.1`.
+
 ```sh
-docker compose build --pull
+docker compose pull
 docker compose up -d
 docker compose ps
 ```
+
+Pour passer à une autre version publiée, modifiez `AGE_VERIFY_VERSION` dans `.env`, puis relancez `docker compose pull` et `docker compose up -d`. Les tags publiés utilisent le numéro de version sans le préfixe Git `V`, par exemple `2.0.1`.
 
 Par défaut, Compose publie le service uniquement sur `127.0.0.1:8080`. Placez-le derrière un reverse proxy HTTPS, ou adaptez explicitement le mappage de port si une exposition réseau directe est réellement nécessaire.
 
