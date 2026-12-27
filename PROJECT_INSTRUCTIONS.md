@@ -20,11 +20,20 @@ node --check age-verify.js
 sh -n entrypoint.sh
 node --test tests/*.test.mjs
 docker compose config
-docker compose build
+docker build --tag age-verify:test .
 ```
 
 Les changements doivent également passer le workflow GitHub Actions.
 
 ## Déploiement
 
-Le service Compose écoute par défaut uniquement sur `127.0.0.1:8080`. L'exposition publique doit être réalisée par un reverse proxy HTTPS explicitement configuré. Aucun déploiement de production ne doit être déclenché depuis ce dépôt sans validation humaine.
+Compose utilise l'image publique et versionnée de GHCR `ghcr.io/thana-teros/age-verify`, choisie avec `AGE_VERIFY_VERSION` dans `.env` (valeur par défaut : `2.0.1`). Les releases Git stables de la forme `VMAJOR.MINOR.PATCH` publient l'image sous le tag Docker correspondant sans le préfixe `V`.
+
+Pour déployer ou mettre à jour la version sélectionnée :
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+Le service Compose écoute par défaut uniquement sur `127.0.0.1:8080`. L'exposition publique doit être réalisée par un reverse proxy HTTPS explicitement configuré. La publication de l'image sur GHCR ne déploie rien sur un serveur ; aucun déploiement de production ne doit être déclenché depuis ce dépôt sans validation humaine.
