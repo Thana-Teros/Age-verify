@@ -22,15 +22,16 @@ Copiez l'exemple, puis conservez votre fichier réel hors de Git :
 cp .env.example .env
 ```
 
-Variables prises en charge :
+La variable `AGE_VERIFY_VERSION` sélectionne l'image GHCR à déployer ; sa valeur doit être un tag Docker tel que `2.0.1`. Les autres variables ci-dessous configurent le widget :
 
 ```env
+AGE_VERIFY_VERSION=2.0.1
 AGE_LIMIT=18
 TITLE_TEXT=AVEZ-VOUS PLUS DE __AGE_LIMIT__ ANS ?
 DESCRIPTION_TEXT=En entrant sur ce site, vous confirmez avoir l'âge requis.
 YES_BUTTON_TEXT=J'ai plus de __AGE_LIMIT__ ans
 NO_BUTTON_TEXT=J'ai moins de __AGE_LIMIT__ ans
-REDIRECT_URL=https://www.example.com/
+REDIRECT_URL=https://www.google.com
 MODAL_BG_COLOR=#FDF1D3
 TEXT_COLOR=#111111
 BTN_YES_BG=#1b4332
@@ -69,14 +70,15 @@ Le serveur du widget doit être accessible depuis le navigateur du visiteur. Ser
 
 ## Qualité et maintenance
 
-Le workflow GitHub Actions vérifie la syntaxe JavaScript et shell, exécute les tests de sécurité statiques et construit l'image Docker à chaque pull request et mise à jour de `main`.
+Le workflow CI vérifie la syntaxe JavaScript et shell, exécute les tests de sécurité statiques et construit une image de test à chaque pull request et push. Le workflow de publication construit et publie sur GHCR une image multiarchitecture à chaque release stable publiée ; le tag Git `V2.0.1` devient le tag Docker `2.0.1`.
 
-Pour une modification locale :
+Pour vérifier une modification locale :
 
 ```sh
 node --check age-verify.js
 sh -n entrypoint.sh
 node --test tests/*.test.mjs
+docker build --tag age-verify:test .
 ```
 
 ## Licence
