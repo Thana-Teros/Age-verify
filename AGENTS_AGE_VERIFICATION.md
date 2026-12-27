@@ -21,10 +21,12 @@ Le stockage `localStorage` est une commodité d'affichage : il peut être effac�
 
 ## Changements de configuration
 
-Si une variable est ajoutée :
+`AGE_VERIFY_VERSION` est une variable Compose : elle sélectionne le tag de l'image GHCR et n'est pas une configuration du widget. La maintenir dans `.env.example`, `docker-compose.yml` et `README.md` ; ne pas l'encoder dans `entrypoint.sh` ni l'ajouter à `age-verify.js`.
+
+Pour toute nouvelle variable de configuration effectivement consommée par le widget :
 
 1. l'ajouter à `.env.example` ;
 2. la documenter dans `README.md` ;
-3. l'encoder dans `entrypoint.sh` ;
+3. l'encoder au démarrage dans `entrypoint.sh` ;
 4. définir un repli sûr dans `age-verify.js` ;
 5. ajouter ou mettre à jour un test.
